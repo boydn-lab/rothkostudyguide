@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="atelier">
+  <title>Mark Rothko &amp; Abstract Expressionism — Exhibition Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Atelier palette & tokens */
+      --background: #fafaf8;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+
+      /* Artwork pigment tokens (used strictly inside canvas/SVG exhibition plates) */
+      --pigment-subway-ground: #7d7969;
+      --pigment-subway-acid: #9d8f4e;
+      --pigment-subway-shadow: #2b2927;
+      --pigment-swirl-sky: #c4b5a3;
+      --pigment-swirl-rose: #9b6a64;
+      --pigment-swirl-line: #2f2a28;
+      --pigment-multi-amber: #c77c2c;
+      --pigment-multi-ochre: #d8a748;
+      --pigment-multi-plum: #6c3844;
+      --pigment-classic-orange: #c95224;
+      --pigment-classic-magenta: #8c2444;
+      --pigment-classic-green: #2d513b;
+      --pigment-classic-black: #181616;
+      --pigment-seagram-maroon: #4a191c;
+      --pigment-seagram-umber: #241414;
+      --pigment-seagram-rust: #6b2b27;
+      --pigment-chapel-plum: #1f191d;
+      --pigment-chapel-black: #121112;
+      --pigment-gray-field: #6e6c69;
+
+      /* Fonts */
+      --font-headline: 'Bodoni Moda', serif;
+      --font-body: 'Jost', sans-serif;
+      --font-label: 'Jost', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.22em;
+
+      /* 3. Shared tokens */
+      --positive: #365942;
+      --warning: #8a5d1f;
+      --focus: #111111;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.75rem, 1.5rem + 4.5vw, 5rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.2vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-xl) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      font-optical-sizing: auto;
+      margin: 0;
+    }
+    .display em,
+    h2 em,
+    h3 em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+      line-height: 1.58;
+      color: var(--on-surface);
+      max-width: 58ch;
+      margin-top: var(--space-lg);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      line-height: 1.4;
+    }
+    .kicker {
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Title block */
+    .title-block {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--rule-ink);
+    }
+
+    /* Navigation strip */
+    .study-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg) var(--space-xl);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-stone);
+      margin-top: var(--space-md);
+    }
+    .study-nav a {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .study-nav a:hover,
+    .study-nav a:focus-visible {
+      color: var(--on-surface);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Key figures row */
+    .key-figures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .ruled-top {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      background: transparent;
+    }
+    .ruled-top .value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .ruled-top .note {
+      color: var(--secondary);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    /* Section framing */
+    .study-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .study-section.reveal-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    /* Asymmetric editorial splits */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-2xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .editorial-split.reverse {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+
+    /* Square Atelier Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .atelier-btn {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--rule-ink);
+      border-radius: var(--rounded);
+      padding: 0.65rem 1.1rem;
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+    .atelier-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .atelier-btn.active,
+    .atelier-btn.primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .atelier-btn.active:hover,
+    .atelier-btn.primary:hover {
+      background-color: var(--on-surface-variant);
+    }
+    .atelier-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Museum Plate & Exhibition Captions */
+    .plate-frame {
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--rule-ink);
+    }
+    .canvas-stage {
+      width: 100%;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--background);
+      border: var(--rule-stone);
+      padding: var(--space-md);
+      overflow: hidden;
+    }
+    #era-canvas,
+    #distance-canvas {
+      display: block;
+      width: 100%;
+      height: 340px;
+    }
+    figure {
+      margin: 0;
+    }
+    figcaption {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    figcaption .label {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Pull quotes */
+    blockquote.pull-quote {
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) 0 var(--space-md) var(--space-lg);
+      border-left: 2px solid var(--outline);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 48ch;
+    }
+    blockquote.pull-quote cite {
+      display: block;
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+    }
+
+    /* Chronology Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+    }
+    table.atelier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.atelier-table thead th {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      white-space: nowrap;
+    }
+    table.atelier-table tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-stone);
+      vertical-align: top;
+      font-size: 0.98rem;
+    }
+    table.atelier-table tbody td.year-cell {
+      font-family: var(--font-headline);
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 1.12rem;
+      white-space: nowrap;
+      color: var(--secondary);
+      width: 110px;
+    }
+
+    /* Recipe Interactive List */
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+      align-items: start;
+    }
+    .recipe-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule-ink);
+    }
+    .recipe-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: transparent;
+      border: none;
+      border-bottom: var(--rule-stone);
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .recipe-item:hover {
+      background-color: var(--surface-container-low);
+    }
+    .recipe-item.active {
+      background-color: var(--surface-container);
+    }
+    .recipe-item .num {
+      font-family: var(--font-headline);
+      color: var(--secondary);
+      min-width: 1.5rem;
+    }
+    .recipe-detail-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+
+    /* Viewing distance simulator */
+    .distance-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .atelier-range {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 44px;
+      cursor: pointer;
+    }
+    .atelier-number {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      background: transparent;
+      border: none;
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      width: 90px;
+      min-height: 44px;
+    }
+
+    /* SVG diagrams */
+    .svg-plate {
+      width: 100%;
+      min-height: 300px;
+      background-color: var(--background);
+      border: var(--rule-stone);
+      padding: var(--space-md);
+    }
+    .svg-plate svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Mural comparison columns */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+    }
+    .mural-entry {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .mural-meta {
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+    }
+    .tag-inline {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin-right: var(--space-md);
+    }
+
+    /* Study Check: Flashcards & Quiz */
+    .study-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-2xl);
+      margin-top: var(--space-lg);
+      align-items: start;
+    }
+    .flashcard-box {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .flashcard-face {
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--space-md) 0;
+      border-top: var(--rule-stone);
+      border-bottom: var(--rule-stone);
+    }
+    .quiz-box {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .quiz-option {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--rule-stone);
+      padding: 0.75rem 1rem;
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .quiz-option.selected-correct {
+      background-color: var(--surface-container);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .quiz-option.selected-wrong {
+      background-color: var(--surface-container);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--outline);
+      margin-bottom: var(--space-md);
+      font-size: 0.96rem;
+    }
+    .quiz-feedback.is-correct {
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      border-left-color: var(--error);
+    }
+    .progress-bar-track {
+      width: 100%;
+      height: 3px;
+      background-color: var(--outline-variant);
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer */
+    .study-footer {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .editorial-split,
+      .editorial-split.reverse,
+      .recipe-grid,
+      .study-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xl);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .title-block {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+      .plate-frame {
+        padding: var(--space-md);
+      }
+      .distance-controls {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero / Exhibition Title Block -->
+    <header class="title-block">
+      <span class="label kicker">Exhibition Study Guide · Abstract Expressionism &amp; Color Field</span>
+      <h1 class="display">Mark Rothko and the <em>Drama</em> of Pure Color</h1>
+      <p class="lede">
+        Born Markus Rothkowitz in the Russian Empire, Mark Rothko spent four decades stripping away figurative likeness, narrative titles, and decorative illusion until only two or three hovering rectangles of stained pigment remained. Although classified alongside Jackson Pollock and Willem de Kooning as a pillar of Abstract Expressionism, Rothko rejected the labels “abstractionist” and “colorist”—insisting his luminous canvases were human dramas built to express tragedy, ecstasy, and doom.
+      </p>
+
+      <nav class="study-nav" aria-label="Study guide sections">
+        <a href="#eras">I. Stylistic Eras</a>
+        <a href="#biography">II. Biography &amp; Turning Points</a>
+        <a href="#philosophy">III. Philosophy &amp; The 1958 Recipe</a>
+        <a href="#anatomy">IV. Technique &amp; Conservation</a>
+        <a href="#murals">V. The Three Mural Cycles</a>
+        <a href="#study-check">VI. Flashcards &amp; Mastery Check</a>
+      </nav>
+
+      <div class="key-figures">
+        <div class="ruled-top">
+          <span class="label kicker">Life &amp; Career</span>
+          <div class="value">1903–1970</div>
+          <div class="note">Born in Dvinsk (Daugavpils, Latvia); settled in Portland, Oregon (1913) and New York (1923).</div>
+        </div>
+        <div class="ruled-top">
+          <span class="label kicker">Recommended Distance</span>
+          <div class="value">18 in.</div>
+          <div class="note">Rothko advised standing inches from large canvases so the visual field is completely enveloped.</div>
+        </div>
+        <div class="ruled-top">
+          <span class="label kicker">Houston Sanctuary</span>
+          <div class="value">14 Canvases</div>
+          <div class="note">Completed for the non-denominational Rothko Chapel across six years (1964–1970).</div>
+        </div>
+        <div class="ruled-top">
+          <span class="label kicker">Posthumous Valuation</span>
+          <div class="value">$186M</div>
+          <div class="note">2014 private sale of <em>No. 6 (Violet, Green and Red)</em>, vs. $150–$750 gallery prices in 1945.</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section I: Stylistic Evolution -->
+    <section id="eras" class="study-section">
+      <span class="label kicker">Section I · Chronological Evolution</span>
+      <h2>From Subway Scenes to Floating <em>Rectangles</em></h2>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            Rothko’s work did not begin in abstraction. His artistic trajectory moved through four distinct phases, each driven by a search for deeper emotional clarity rather than formal novelty. As he wrote in his classic period, “The progression of a painter’s work, as it travels in time from point to point, will be toward clarity: toward the elimination of all obstacles between the painter and the idea, and between the idea and the observer.”
+          </p>
+          <p>
+            Select each period below to inspect its formal structure, compositional shifts, and historical catalysts on the exhibition plate.
+          </p>
+
+          <div class="btn-row" role="group" aria-label="Rothko stylistic eras">
+            <button type="button" class="atelier-btn active" id="era-btn-0" onclick="selectEra(0)">1924–1939 · Urban Figurative</button>
+            <button type="button" class="atelier-btn" id="era-btn-1" onclick="selectEra(1)">1940–1946 · Mythomorphic</button>
+            <button type="button" class="atelier-btn" id="era-btn-2" onclick="selectEra(2)">1946–1949 · Multiforms</button>
+            <button type="button" class="atelier-btn" id="era-btn-3" onclick="selectEra(3)">1949–1970 · Classic &amp; Late</button>
+          </div>
+
+          <div id="era-details" class="ruled-top">
+            <span class="label kicker" id="era-kicker">Period Analysis</span>
+            <h3 id="era-heading">Urban Expressionism &amp; Figurative Isolation</h3>
+            <p id="era-summary"></p>
+            <p id="era-influences"></p>
+          </div>
+        </div>
+
+        <figure class="plate-frame">
+          <div class="canvas-stage">
+            <canvas id="era-canvas" width="520" height="340" aria-label="Procedural compositional study of Mark Rothko stylistic period"></canvas>
+          </div>
+          <figcaption>
+            <span class="label" id="era-plate-title">Compositional Study · Entrance to Subway (1938)</span>
+            <span id="era-plate-caption">Schematic reconstruction of compositional structure and palette relationships from the period.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section II: Biography & Turning Points -->
+    <section id="biography" class="study-section">
+      <span class="label kicker">Section II · Historical &amp; Personal Context</span>
+      <h2>A Radical Immigrant’s <em>Reluctant</em> Ascent</h2>
+
+      <div class="editorial-split reverse">
+        <div>
+          <p>
+            Raised in a multilingual Jewish household in Dvinsk where he spoke Litvish Yiddish, Hebrew, and Russian, Markus Rothkowitz emigrated through Ellis Island in late 1913 to join his father Jacob in Portland, Oregon. Jacob, a pharmacist who had shifted from militant Marxism back to Orthodox Judaism, died of colon cancer just months later—forcing teenaged Markus to sell newspapers in a relative’s warehouse and leaving him permanently alienated from organized religion.
+          </p>
+          <p>
+            In Portland, Rothko absorbed revolutionary labor politics at Industrial Workers of the World (IWW) meetings featuring Bill Haywood and Emma Goldman. After dropping out of Yale in 1923 in protest against elitism and racism, he drifted into New York’s garment district, where watching students sketch at the Art Students League launched his career under Cubist Max Weber and mentor Milton Avery.
+          </p>
+          <blockquote class="pull-quote">
+            “A picture lives by companionship, expanding and quickening in the eyes of the sensitive observer. It dies by the same token.”
+            <cite>Mark Rothko, Statement on Exhibition &amp; Collectors</cite>
+          </blockquote>
+        </div>
+
+        <div class="table-wrap">
+          <table class="atelier-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Milestone &amp; Historical Significance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="year-cell">1903</td>
+                <td>Born September 25 in Dvinsk, Russian Empire (now Daugavpils, Latvia), youngest of four children.</td>
+              </tr>
+              <tr>
+                <td class="year-cell">1913</td>
+                <td>Arrives at Ellis Island with mother and sister Sonia; settles in Portland, Oregon; father Jacob dies soon after.</td>
+              </tr>
+              <tr>
+                <td class="year-cell">1921–23</td>
+                <td>Graduates honors at Lincoln High School; attends Yale on scholarship, co-founds <em>The Yale Saturday Evening Pest</em>, drops out in 1923.</td>
+              </tr>
+              <tr>
+                <td class="year-cell">1923–29</td>
+                <td>Moves to NYC; studies under Arshile Gorky (Parsons) and Max Weber (Art Students League); begins 20+ years teaching children at Brooklyn Jewish Center.</td>
+              </tr>
+              <tr>
+                <td class="year-cell">1935–38</td>
+                <td>Co-founds “The Ten” with Adolph Gottlieb to protest literal regionalism; joins WPA Easel Division; becomes US citizen (1938) and adopts “Mark Rothko” (1940) amid rising antisemitism.</td>
+              </tr>
+              <tr>
+                <td class="year-cell">1945–48</td>
+                <td>Whitney acquires <em>Baptismal Scene</em> (first museum purchase); Peggy Guggenheim shows his work; co-founds Subjects of the Artist School (1948) with Motherwell, Newman, Baziotes, and Hare.</td>
+              </tr>
+              <tr>
+                <td class="year-cell">1950–61</td>
+                <td>Tours Europe, moved by Fra Angelico’s San Marco frescoes and Michelangelo’s Laurentian Library; 1955 <em>Fortune</em> investment plug sparks rift with Clyfford Still and Barnett Newman; 1961 MoMA retrospective.</td>
+              </tr>
+              <tr>
+                <td class="year-cell">1968–75</td>
+                <td>Suffers aortic aneurysm (1968), shifts to acrylics and <em>Black on Grays</em>; dies by suicide Feb. 25, 1970. Daughter Kate’s decade-long <em>Rothko Case</em> lawsuit wins $9.2M and recovers 658 paintings from Marlborough Gallery.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section III: Philosophy & The 1958 Recipe -->
+    <section id="philosophy" class="study-section">
+      <span class="label kicker">Section III · Aesthetic Theory &amp; Viewing Scale</span>
+      <h2>Why He Rejected the Label <em>“Colorist”</em></h2>
+
+      <p>
+        During World War II, Rothko stopped painting briefly in 1940 to immerse himself in Sir James Frazer’s <em>The Golden Bough</em>, Sigmund Freud’s <em>The Interpretation of Dreams</em>, Carl Jung’s archetypes, Aeschylus’s <em>Oresteia</em>, and Friedrich Nietzsche’s <em>The Birth of Tragedy</em>. For Rothko, modern industrial society suffered from a spiritual emptiness that only tragic myth—and later, pure unmediated color planes—could confront. In his 1943 manifesto with Adolph Gottlieb, he declared that large, flat shapes “destroy illusion and reveal truth,” insulting anyone “spiritually attuned to interior decoration.”
+      </p>
+
+      <div class="recipe-grid">
+        <div>
+          <span class="label kicker">Pratt Institute Lecture · November 1958</span>
+          <h3>The Seven-Ingredient Formula</h3>
+          <p>
+            In an unusually candid 1958 address at the Pratt Institute, Rothko offered a “recipe of a work of art,” insisting that form always follows the precise proportion of seven psychological elements:
+          </p>
+          <div class="recipe-list" role="tablist" aria-label="Rothko 1958 painting recipe ingredients">
+            <button type="button" class="recipe-item active" id="recipe-btn-0" onclick="selectRecipe(0)">
+              <span><span class="num">01</span> Preoccupation with Death</span>
+              <span class="label">Primary</span>
+            </button>
+            <button type="button" class="recipe-item" id="recipe-btn-1" onclick="selectRecipe(1)">
+              <span><span class="num">02</span> Sensuality</span>
+              <span class="label">Concrete</span>
+            </button>
+            <button type="button" class="recipe-item" id="recipe-btn-2" onclick="selectRecipe(2)">
+              <span><span class="num">03</span> Tension</span>
+              <span class="label">Conflict</span>
+            </button>
+            <button type="button" class="recipe-item" id="recipe-btn-3" onclick="selectRecipe(3)">
+              <span><span class="num">04</span> Irony</span>
+              <span class="label">Modern</span>
+            </button>
+            <button type="button" class="recipe-item" id="recipe-btn-4" onclick="selectRecipe(4)">
+              <span><span class="num">05</span> Wit and Play</span>
+              <span class="label">Human</span>
+            </button>
+            <button type="button" class="recipe-item" id="recipe-btn-5" onclick="selectRecipe(5)">
+              <span><span class="num">06</span> Ephemeral and Chance</span>
+              <span class="label">Human</span>
+            </button>
+            <button type="button" class="recipe-item" id="recipe-btn-6" onclick="selectRecipe(6)">
+              <span><span class="num">07</span> Hope (10%)</span>
+              <span class="label">Measured</span>
+            </button>
+          </div>
+          <div id="recipe-detail" class="recipe-detail-panel" aria-live="polite">
+            <span class="label kicker" id="recipe-tag">Ingredient 01 of 07</span>
+            <h3 id="recipe-title">Clear Preoccupation with Death</h3>
+            <p id="recipe-text"></p>
+          </div>
+        </div>
+
+        <figure class="plate-frame">
+          <span class="label kicker">Scale &amp; Intimacy Simulator</span>
+          <h3>Why Paint Monumental Canvases?</h3>
+          <p>
+            “To paint a small picture is to place yourself outside your experience,” Rothko explained in 1951. “However you paint the larger picture, you are in it. It isn’t something you command!” Adjust the viewer distance below from Rothko’s prescribed 18 inches to 15 feet.
+          </p>
+
+          <div class="distance-controls">
+            <div class="input-group">
+              <label for="slider-distance" class="label">Viewing Distance (1.5 ft to 15.0 ft)</label>
+              <input type="range" id="slider-distance" class="atelier-range" min="1.5" max="15" step="0.5" value="1.5" oninput="syncDistanceFromSlider(this.value)">
+            </div>
+            <div class="input-group">
+              <label for="input-distance" class="label">Feet</label>
+              <input type="number" id="input-distance" class="atelier-number" min="1.5" max="15" step="0.5" value="1.5" oninput="syncDistanceFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="distance-canvas" width="500" height="320" aria-label="Viewer visual field simulation at varying distances from a Rothko canvas"></canvas>
+          </div>
+          <figcaption>
+            <span class="label" id="distance-readout">1.5 ft (18 in.) · Enveloped Visual Field</span>
+            <span id="distance-caption">At 18 inches, the canvas edges vanish beyond peripheral vision; the viewer stands inside the color drama rather than observing an object on a wall.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section IV: Technique & Material Anatomy -->
+    <section id="anatomy" class="study-section">
+      <span class="label kicker">Section IV · Studio Chemistry &amp; Conservation</span>
+      <h2>Egg, Glue, and <em>Fast</em> Thin Washes</h2>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            Rothko guarded his studio methods so closely that even his assistants were kept from seeing his full mixtures. Later scientific testing—including electron microscopy and ultraviolet analysis conducted by MOLAB—revealed why his rectangles appear to breathe from within the fabric rather than sitting as opaque paint skins on top.
+          </p>
+          <p>
+            Instead of priming his canvas with traditional gesso, Rothko applied a thin layer of binder mixed directly with pigment onto <strong>uncoated, untreated canvas</strong>, then brushed significantly thinned oils over it in rapid, light strokes. Blending natural binders (<strong>egg</strong> and <strong>animal glue</strong>) with synthetic industrial materials (<strong>acrylic resins</strong>, <strong>phenol formaldehyde</strong>, and <strong>modified alkyd</strong>) allowed each translucent layer to dry rapidly without muddying, creating an optical flicker along feathered borders.
+          </p>
+          <p>
+            That material experimentation carried conservation risks. In his Harvard Murals, Rothko mixed fugitive <strong>lithol red</strong> pigment that faded dramatically under daylight, prompting a landmark 2014–2015 non-invasive restoration using calibrated color-projection lighting rather than overpainting.
+          </p>
+        </div>
+
+        <figure class="plate-frame">
+          <div class="svg-plate">
+            <svg viewBox="0 0 600 320" role="img" aria-labelledby="anatomy-svg-title">
+              <title id="anatomy-svg-title">Cross-section schematic of a Mark Rothko classic period canvas</title>
+              <!-- Gridlines / clean architectural lines -->
+              <line x1="24" y1="28" x2="576" y2="28" stroke="var(--outline)" stroke-width="1"/>
+              <text x="24" y="20" font-family="Jost, sans-serif" font-size="11" letter-spacing="2.2" fill="var(--secondary)">MATERIAL CROSS-SECTION · MOLAB FINDINGS</text>
+
+              <!-- Layer 1: Raw Canvas -->
+              <rect x="30" y="232" width="320" height="44" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="30" y1="246" x2="350" y2="246" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="4 3"/>
+              <line x1="30" y1="262" x2="350" y2="262" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="4 3"/>
+              <text x="44" y="258" font-family="Jost, sans-serif" font-size="12" fill="var(--on-surface)">01 · Uncoated, Untreated Raw Canvas</text>
+
+              <!-- Layer 2: Size / Binder Ground -->
+              <rect x="30" y="182" width="320" height="42" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+              <text x="44" y="207" font-family="Jost, sans-serif" font-size="12" fill="var(--on-surface)">02 · Thin Binder + Pigment Stain (Egg / Glue)</text>
+
+              <!-- Layer 3: Synthetic Fast-Drying Wash -->
+              <rect x="30" y="132" width="320" height="42" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>
+              <text x="44" y="157" font-family="Jost, sans-serif" font-size="12" fill="var(--on-surface)">03 · Thinned Oils + Acrylic / Alkyd Resins</text>
+
+              <!-- Layer 4: Feathered Optical Halo -->
+              <rect x="30" y="82" width="320" height="42" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+              <rect x="52" y="92" width="276" height="22" fill="var(--pigment-classic-orange)" opacity="0.24"/>
+              <text x="44" y="107" font-family="Jost, sans-serif" font-size="12" fill="var(--on-surface)">04 · Rapid Translucent Glazes &amp; Feathered Edge</text>
+
+              <!-- Leader lines & right annotations -->
+              <line x1="350" y1="254" x2="386" y2="254" stroke="var(--outline)" stroke-width="1"/>
+              <text x="394" y="250" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">Absorbs pigment directly into weave;</text>
+              <text x="394" y="265" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">eliminates glossy oil barrier.</text>
+
+              <line x1="350" y1="203" x2="386" y2="203" stroke="var(--outline)" stroke-width="1"/>
+              <text x="394" y="199" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">Natural egg &amp; glue seal fibers</text>
+              <text x="394" y="214" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">while preserving matte depth.</text>
+
+              <line x1="350" y1="153" x2="386" y2="153" stroke="var(--outline)" stroke-width="1"/>
+              <text x="394" y="149" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">Phenol formaldehyde &amp; alkyd speed</text>
+              <text x="394" y="164" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">drying so layers do not muddy.</text>
+
+              <line x1="350" y1="103" x2="386" y2="103" stroke="var(--outline)" stroke-width="1"/>
+              <text x="394" y="99" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">Underlayers glow through edges,</text>
+              <text x="394" y="114" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">producing optical vibration.</text>
+
+              <text x="30" y="302" font-family="Jost, sans-serif" font-size="11" fill="var(--secondary)">NOTE: AFTER HIS 1968 ANEURYSM, ROTHKO SHIFTED MOST LARGE WORKS FROM OILS TO ACRYLIC PAINT.</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span class="label">Technical Plate · Layered Stain Architecture</span>
+            <span>By combining rapid-drying synthetic binders with thinned oils on raw canvas, Rothko achieved luminous interior vibration without thick impasto.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section V: The Three Late Mural Cycles -->
+    <section id="murals" class="study-section">
+      <span class="label kicker">Section V · Architectural Environments (1958–1970)</span>
+      <h2>Architecture of <em>Silence</em> and Confinement</h2>
+      <p>
+        In his final decade, Rothko moved beyond isolated easel canvases to design total architectural rooms. Across three major mural commissions—one famously repudiated, one damaged by sunlight, and one conceived as a permanent spiritual sanctuary—he confronted the tension between private tragedy and public space.
+      </p>
+
+      <div class="card-grid">
+        <article class="mural-entry">
+          <span class="label kicker">1958–1959 · Repudiated Commission</span>
+          <h3>The Seagram Murals</h3>
+          <div class="mural-meta">
+            <span class="tag-inline">40 Canvases</span>
+            <span class="tag-inline">3 Series</span>
+          </div>
+          <p>
+            Commissioned for the luxury Four Seasons Restaurant in Mies van der Rohe and Philip Johnson’s Seagram Building, Rothko flipped his format vertical and worked in brooding maroons, reds, and blacks inspired by Michelangelo’s Laurentian Library vestibule and Pompeii’s Villa of the Mysteries.
+          </p>
+          <p>
+            Telling journalist John Fischer he wanted to “ruin the appetite of every son-of-a-bitch who ever eats in that room,” Rothko later visited the completed dining room, rejected its pretentious luxury, and returned his cash advance. The murals were later donated to London’s Tate Gallery (arriving on the day of his suicide in 1970), the Kawamura Memorial Museum, and the National Gallery of Art. This episode inspired John Logan’s 2009 play <em>Red</em>.
+          </p>
+        </article>
+
+        <article class="mural-entry">
+          <span class="label kicker">1961–1963 · Fugitive Pigment</span>
+          <h3>The Harvard Murals</h3>
+          <div class="mural-meta">
+            <span class="tag-inline">5 Panels Hung</span>
+            <span class="tag-inline">Lithol Red</span>
+          </div>
+          <p>
+            Created for the penthouse dining room of Harvard University’s Holyoke Center, Rothko produced 22 sketches and ten wall-sized canvases, hanging five (a central triptych opposite two panels) in January 1963 after explaining their religious symbolism to President Nathan Pusey.
+          </p>
+          <p>
+            Compromised by intense room sunlight and Rothko’s use of light-sensitive <strong>lithol red</strong> pigment, the murals faded severely and were placed in dark storage by 1979. In 2014–2015, the Harvard Art Museums exhibited them again using a non-invasive digital color-projection system that restores their original hues purely with light.
+          </p>
+        </article>
+
+        <article class="mural-entry">
+          <span class="label kicker">1964–1971 · Permanent Sanctuary</span>
+          <h3>The Rothko Chapel</h3>
+          <div class="mural-meta">
+            <span class="tag-inline">Houston, TX</span>
+            <span class="tag-inline">14 Canvases</span>
+          </div>
+          <p>
+            Funded by John and Dominique de Menil adjacent to the University of St. Thomas, this octagonal building—modeled on the Byzantine church of St. Maria Assunta and lit by a central skylight cupola—was Rothko’s culminating statement. Architect Philip Johnson exited in 1967 over Rothko’s lighting demands, replaced by Howard Barnstone and Eugene Aubry.
+          </p>
+          <p>
+            Surrounded by pulleys in his East 69th Street studio and assisted by two helpers as his health failed, Rothko oversaw 14 monumental panels: a soft-brown triptych (three 5 × 15 ft panels), two opaque black triptychs, four 11 × 15 ft individual paintings, and one facing panel.
+          </p>
+        </article>
+      </div>
+
+      <!-- Spatial Diagram of Rothko Chapel vs Seagram -->
+      <figure class="plate-frame" style="margin-top: var(--space-xl);">
+        <div class="svg-plate">
+          <svg viewBox="0 0 820 230" role="img" aria-labelledby="mural-svg-title">
+            <title id="mural-svg-title">Architectural spatial comparison of the Seagram Murals and the Rothko Chapel</title>
+            <!-- Left: Laurentian / Seagram motif -->
+            <text x="20" y="24" font-family="Jost, sans-serif" font-size="11" letter-spacing="2.2" fill="var(--secondary)">A · SEAGRAM / LAURENTIAN MOTIF</text>
+            <rect x="20" y="42" width="350" height="156" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>
+            <!-- Portal-like vertical forms -->
+            <rect x="44" y="58" width="90" height="124" fill="var(--pigment-seagram-maroon)"/>
+            <rect x="58" y="72" width="62" height="96" fill="var(--pigment-seagram-umber)"/>
+            <rect x="150" y="58" width="90" height="124" fill="var(--pigment-seagram-maroon)"/>
+            <rect x="164" y="72" width="62" height="96" fill="var(--pigment-seagram-umber)"/>
+            <rect x="256" y="58" width="90" height="124" fill="var(--pigment-seagram-maroon)"/>
+            <rect x="270" y="72" width="62" height="96" fill="var(--pigment-seagram-umber)"/>
+            <text x="20" y="216" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">Vertical “bricked-up” portal rectangles trap the viewer within maroon/black walls.</text>
+
+            <!-- Divider -->
+            <line x1="400" y1="20" x2="400" y2="215" stroke="var(--outline-variant)" stroke-width="1"/>
+
+            <!-- Right: Octagonal Rothko Chapel plan -->
+            <text x="430" y="24" font-family="Jost, sans-serif" font-size="11" letter-spacing="2.2" fill="var(--secondary)">B · ROTHKO CHAPEL OCTAGONAL PLAN (14 PANELS)</text>
+            <!-- Octagon walls -->
+            <polygon points="565,42 665,42 715,92 715,156 665,202 565,202 515,156 515,92" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Skylight Cupola -->
+            <circle cx="615" cy="122" r="24" fill="var(--background)" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="615" y="126" text-anchor="middle" font-family="Jost, sans-serif" font-size="9" letter-spacing="1.4" fill="var(--secondary)">CUPOLA</text>
+            <!-- Central Triptych (top wall) -->
+            <line x1="575" y1="47" x2="655" y2="47" stroke="var(--pigment-seagram-rust)" stroke-width="4"/>
+            <!-- Side Triptychs -->
+            <line x1="520" y1="98" x2="520" y2="150" stroke="var(--pigment-chapel-black)" stroke-width="4"/>
+            <line x1="710" y1="98" x2="710" y2="150" stroke="var(--pigment-chapel-black)" stroke-width="4"/>
+            <!-- Diagonal individual panels -->
+            <line x1="525" y1="82" x2="555" y2="52" stroke="var(--pigment-chapel-plum)" stroke-width="3.5"/>
+            <line x1="675" y1="52" x2="705" y2="82" stroke="var(--pigment-chapel-plum)" stroke-width="3.5"/>
+            <line x1="525" y1="166" x2="555" y2="196" stroke="var(--pigment-chapel-plum)" stroke-width="3.5"/>
+            <line x1="675" y1="196" x2="705" y2="166" stroke="var(--pigment-chapel-plum)" stroke-width="3.5"/>
+            <!-- Facing single panel (bottom wall) -->
+            <line x1="595" y1="197" x2="635" y2="197" stroke="var(--pigment-chapel-black)" stroke-width="4"/>
+            <text x="430" y="216" font-family="Jost, sans-serif" font-size="11" fill="var(--on-surface-variant)">3 triptychs (5×15 ft panels) + 5 single panels (11×15 ft) under diffused zenith light.</text>
+          </svg>
+        </div>
+        <figcaption>
+          <span class="label">Spatial Study · Confrontation vs. Contemplation</span>
+          <span>Whereas the Seagram Murals weaponized enclosure to unsettle wealthy diners, the Rothko Chapel translated Byzantine church geometry into silent, non-denominational pilgrimage.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Section VI: Study Check (Flashcards & Quiz) -->
+    <section id="study-check" class="study-section">
+      <span class="label kicker">Section VI · Active Recall &amp; Self-Assessment</span>
+      <h2>Verify Your <em>Understanding</em></h2>
+      <p>
+        Test your recall of Rothko’s key stylistic terms, philosophical sources, studio chemistry, and mural commissions. Your mastered flashcards and quiz answers are saved automatically across sessions.
+      </p>
+
+      <div class="study-grid">
+        <!-- Flashcard Deck -->
+        <div class="flashcard-box">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md);">
+              <span class="label kicker" id="fc-counter">Card 1 of 8</span>
+              <span class="label" id="fc-mastered-count" style="color: var(--positive);">0 / 8 Mastered</span>
+            </div>
+            <div class="progress-bar-track" aria-hidden="true">
+              <div class="progress-bar-fill" id="fc-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="flashcard-face" id="fc-face">
+            <span class="label kicker" id="fc-side-label">Term / Concept</span>
+            <h3 id="fc-main-text">Multiforms (1946–1949)</h3>
+            <p id="fc-sub-text" style="color: var(--on-surface-variant); font-size: 0.96rem;"></p>
+          </div>
+
+          <div>
+            <div class="btn-row" style="margin-bottom: var(--space-sm);">
+              <button type="button" class="atelier-btn primary" id="fc-flip-btn" onclick="flipFlashcard()">Reveal Answer</button>
+              <button type="button" class="atelier-btn" id="fc-master-btn" onclick="toggleCardMastered()">Mark Mastered</button>
+            </div>
+            <div class="btn-row" style="margin-bottom: 0;">
+              <button type="button" class="atelier-btn" onclick="prevFlashcard()">Previous</button>
+              <button type="button" class="atelier-btn" onclick="nextFlashcard()">Next Card</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Concept Mastery Quiz -->
+        <div class="quiz-box">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md);">
+            <span class="label kicker" id="quiz-counter">Question 1 of 6</span>
+            <span class="label" id="quiz-score-label">Score: 0 / 6</span>
+          </div>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="quiz-progress-fill"></div>
+          </div>
+
+          <h3 id="quiz-question">Loading question…</h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback" style="display: none;" aria-live="polite"></div>
+
+          <div class="btn-row" style="margin-bottom: 0;">
+            <button type="button" class="atelier-btn" id="quiz-prev-btn" onclick="prevQuestion()">Previous</button>
+            <button type="button" class="atelier-btn primary" id="quiz-next-btn" onclick="nextQuestion()">Next Question</button>
+            <button type="button" class="atelier-btn" id="quiz-reset-btn" onclick="resetStudyProgress(this)">Reset Study Progress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="study-footer">
+      <span class="label kicker">Sources &amp; Attributions</span>
+      <p>
+        Synthesized from Wikipedia (“Mark Rothko”), The Art Story (“Mark Rothko Paintings, Bio, Ideas”), and Arthive (“Mark Rothko: Paintings, Artworks, Biography”). Technical binder data reflects MOLAB electron microscopy and ultraviolet studies; conservation notes reflect Harvard Art Museums and Tate Gallery restoration documentation.
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // Data definitions using backtick template literals
+    const ERAS = [
+      {
+        id: `urban`,
+        kicker: `1924–1939 · Early Career`,
+        heading: `Urban Expressionism & Figurative Isolation`,
+        plateTitle: `Compositional Study · Entrance to Subway (1938)`,
+        plateCaption: `Sketchy architectural columns, turnstiles, and muted figures rendered in acidic greens and grays capture the alienation of Depression-era New York.`,
+        summary: `During his early period, Rothko painted representational portraits, nudes, and claustrophobic urban scenes—often subways and interiors—inflected by Impressionism and German Expressionism. He co-founded “The Ten” in 1935 to protest the literal regionalism favored by the Whitney Museum and worked in the WPA Easel Division.`,
+        influences: `Key influences: Max Weber (Art Students League), Milton Avery’s flat color harmonies, Paul Klee, Georges Rouault, and his 1936 manuscript comparing children’s art to Modernism (“We may start with color”).`
+      },
+      {
+        id: `myth`,
+        kicker: `1940–1946 · Transitional Phase`,
+        heading: `Mythomorphic Surrealism & Tragedy`,
+        plateTitle: `Compositional Study · Slow Swirl at the Edge of the Sea (1944–1945)`,
+        plateCaption: `Translucent biomorphic forms, sweeping horizon lines, and veiled rose-gray washes evoke primordial myth and courtship.`,
+        summary: `Shaken by World War II, Rothko paused painting in 1940 to read Frazer, Freud, Jung, Aeschylus, and Nietzsche’s The Birth of Tragedy. He spliced human, plant, and animal motifs into archaic “mythomorphic” dramas (Antigone, Oedipus, Sacrifice) before breaking with Surrealism in 1945–1946 when familiar objects felt too restrictive.`,
+        influences: `Key influences: Friedrich Nietzsche, Joan Miró, Peggy Guggenheim’s Art of This Century gallery, and Clyfford Still’s abstract fields of color encountered in Berkeley (1943).`
+      },
+      {
+        id: `multiform`,
+        kicker: `1946–1949 · Breakthrough`,
+        heading: `The “Multiforms” — Banishing the Figure`,
+        plateTitle: `Compositional Study · No. 9 / No. 18 (1948)`,
+        plateCaption: `Asymmetrical clusters of blurred, soft-edged color blocks hover in indeterminate space without horizon, figure, or literary title.`,
+        summary: `Critics termed Rothko’s late-1940s canvases “multiforms” (a label he did not coin himself). By removing figures, landscapes, and mythic titles—numbering works instead—Rothko created organic, self-contained blocks of floating color that possessed their own “breath of life.”`,
+        influences: `Key catalysts: Henri Matisse’s The Red Studio (seen at MoMA in 1949: “you become that color”), Clyfford Still, and founding the Subjects of the Artist School (1948).`
+      },
+      {
+        id: `classic`,
+        kicker: `1949–1970 · Signature & Late Periods`,
+        heading: `Classic Sectionals & Late Dark Murals`,
+        plateTitle: `Compositional Study · Magenta, Black, Green on Orange (1949) & Black on Grays (1969)`,
+        plateCaption: `Two to three symmetrical rectangles bleed softly into a stained ground, vibrating optically against one another.`,
+        summary: `From 1949 onward, Rothko narrowed his syntax to two or three monumental vertical rectangles (“sectionals”) scaled to envelop the viewer at 18 inches. Early 1950s works glowed with reds, oranges, and yellows; by the late 1950s and 1960s, his palette darkened into maroons, browns, and ultimately the 25 stark Black on Grays.`,
+        influences: `Key monuments: Phillips Collection Rothko Room, the repudiated Seagram Murals (1958–59), Harvard Murals (1961–63), and the Rothko Chapel (1964–70).`
+      }
+    ];
+
+    const RECIPE_INGREDIENTS = [
+      {
+        tag: `Ingredient 01 of 07 · Foundation`,
+        title: `Clear Preoccupation with Death`,
+        text: `“Intimations of mortality… Tragic art, romantic art, etc., deals with the knowledge of death.” Influenced by Nietzsche’s Birth of Tragedy and Aeschylus, Rothko insisted his luminous canvases were not pretty wall decor but confrontations with human finitude.`
+      },
+      {
+        tag: `Ingredient 02 of 07 · Materiality`,
+        title: `Sensuality`,
+        text: `“Our basis of being concrete about the world. It is a lustful relationship with things that exist.” For Rothko, stained pigment soaking into raw woven canvas anchored abstract spiritual longing in physical, bodily experience.`
+      },
+      {
+        tag: `Ingredient 03 of 07 · Dramatic Conflict`,
+        title: `Tension`,
+        text: `“Either conflict or curbed desire.” In classic Rothko paintings, tension arises in the narrow charged interval where two hovering color masses press toward or pull away from one another without ever touching cleanly.`
+      },
+      {
+        tag: `Ingredient 04 of 07 · Self-Examination`,
+        title: `Irony`,
+        text: `“This is a modern ingredient—the self-effacement and examination by which a man for an instant can go on to something else.” Irony kept Rothko’s grand tragic aspirations from collapsing into naive melodrama.`
+      },
+      {
+        tag: `Ingredient 05 of 07 · Humanity`,
+        title: `Wit and Play`,
+        text: `Included specifically “for the human element,” acknowledging subtle quirks of proportion, unexpected color juxtapositions, and the playful optical flicker between opposing hues.`
+      },
+      {
+        tag: `Ingredient 06 of 07 · Spontaneity`,
+        title: `The Ephemeral and Chance`,
+        text: `Also included “for the human element.” Fast, light brushstrokes with thinned oil and rapid-drying binders allowed drips, uneven absorption, and accidental bleed along edges to remain alive in the final surface.`
+      },
+      {
+        tag: `Ingredient 07 of 07 · Exact Proportion`,
+        title: `Hope — Measured at 10%`,
+        text: `“10% to make the tragic concept more endurable.” Rothko emphasized that he measured these seven ingredients carefully when painting: form followed their exact proportions, leaving just enough light to make tragedy bearable.`
+      }
+    ];
+
+    const FLASHCARDS = [
+      {
+        term: `Multiforms (1946–1949)`,
+        answer: `Transitional paintings (such as No. 9 and No. 18) where Rothko eliminated all figures, landscapes, and mythic symbols in favor of multiple soft-edged, floating blocks of color—paving the way for his signature rectangular sectionals.`
+      },
+      {
+        term: `“The Ten” (1935)`,
+        answer: `An expressionist protest group co-founded by Mark Rothko, Adolph Gottlieb, Joseph Solman, and peers to oppose “the reputed equivalence of American painting and literal painting,” notably staging the 1938 Whitney Dissenters exhibition.`
+      },
+      {
+        term: `The Birth of Tragedy (Nietzsche)`,
+        answer: `The decisive philosophical influence on Rothko’s 1940s transition. Nietzsche’s view that Greek tragedy redeems mortal terror led Rothko to declare, “the exhilarated tragic experience is for me the only source of art.”`
+      },
+      {
+        term: `1943 Rothko–Gottlieb Manifesto`,
+        answer: `Published in response to a negative New York Times review, this letter argued for “simple expression of the complex thought,” large unequivocal shapes, and flat forms that “destroy illusion and reveal truth.”`
+      },
+      {
+        term: `MOLAB Studio Chemistry Findings`,
+        answer: `Electron microscopy and UV analysis revealed Rothko mixed natural binders (egg and animal glue) with synthetic resins (acrylic resins, phenol formaldehyde, modified alkyd) over uncoated canvas so thin oil layers would dry fast without muddying.`
+      },
+      {
+        term: `Lithol Red & Harvard Murals`,
+        answer: `A light-sensitive (fugitive) red pigment Rothko used in his 1961–1963 Holyoke Center murals at Harvard. Sunlight faded the paintings severely by 1979; Harvard Art Museums restored their appearance in 2014–2015 using calibrated color-projection light.`
+      },
+      {
+        term: `Seagram Murals (1958–1959)`,
+        answer: `A 40-canvas commission in dark maroon, red, and brown for the Four Seasons Restaurant. Inspired by Michelangelo’s Laurentian Library to make wealthy diners feel “trapped,” Rothko later hated the venue’s pretension and returned his advance.`
+      },
+      {
+        term: `The Rothko Case (1971–1975)`,
+        answer: `A landmark 10-year lawsuit filed by Rothko’s 19-year-old daughter Kate against estate executors and Marlborough Gallery over undervalued sham sales. The court awarded $9.2M in damages and returned 658 unsold paintings to the estate and reconstituted Foundation.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: `Why did Mark Rothko insist on painting monumental canvases and advise viewers to stand 18 inches away?`,
+        options: [
+          `To compete directly with the scale of 1960s Pop Art billboards`,
+          `To create intimacy and envelop the viewer inside the experience rather than looking from outside`,
+          `To showcase thick impasto brushwork across large wall spaces`,
+          `To meet the minimum size required for the 1952 MoMA Fifteen Americans show`
+        ],
+        correct: 1,
+        explanation: `In 1951 Rothko explained that small pictures place the viewer outside the experience “with a reducing glass,” whereas a large picture makes the viewer feel “in it”—creating intimacy, awe, and transcendence.`
+      },
+      {
+        question: `Which painting at the Museum of Modern Art in 1949 served as a major turning point for Rothko’s pure color fields (“you become that color”)?`,
+        options: [
+          `Pablo Picasso’s Guernica`,
+          `Henri Matisse’s The Red Studio`,
+          `Jackson Pollock’s Autumn Rhythm`,
+          `Sandro Botticelli’s The Birth of Venus`
+        ],
+        correct: 1,
+        explanation: `Acquired by MoMA in 1949, Matisse’s The Red Studio captivated Rothko for hours and inspired his full immersion into saturated color fields.`
+      },
+      {
+        question: `How did Rothko’s Seagram Murals relate to Michelangelo’s Laurentian Library in Florence?`,
+        options: [
+          `Rothko copied Michelangelo’s marble sculptural reliefs into his early 1930s sketches`,
+          `Rothko admired how the library vestibule made visitors feel walled-in and trapped without windows or doors`,
+          `Rothko used the library’s bright fresco pigments for his 1960s Harvard Murals`,
+          `Philip Johnson modeled the Four Seasons Restaurant directly after the Laurentian dome`
+        ],
+        correct: 1,
+        explanation: `Visiting Florence in 1959, Rothko noted that Michelangelo’s vestibule gave “the exact feeling that I wanted”—trapped in a room with doors and windows walled shut.`
+      },
+      {
+        question: `What did Rothko mean when he pushed back against critics calling him an “abstractionist” or a great “colorist”?`,
+        options: [
+          `He believed he was still painting literal New York subway architecture`,
+          `He considered color merely an instrument to communicate basic human emotions—tragedy, ecstasy, and doom`,
+          `He wanted his work categorized under Minimalism rather than Abstract Expressionism`,
+          `He rejected color altogether after 1955 in favor of monochrome ink drawings`
+        ],
+        correct: 1,
+        explanation: `Rothko insisted that anyone moved “only by their color relationship” missed the point; color was merely the vehicle for a profound emotional and spiritual drama.`
+      },
+      {
+        question: `What architectural dispute caused Philip Johnson to leave the Rothko Chapel project in 1967?`,
+        options: [
+          `Johnson refused to build the chapel in Houston near the Menil Collection`,
+          `Johnson could not compromise with Rothko’s strict insistence on a central skylight cupola regulating light`,
+          `Johnson wanted to hang Pop Art works alongside Rothko’s dark triptychs`,
+          `Johnson insisted on painting the interior walls bright red`
+        ],
+        correct: 1,
+        explanation: `Rothko modeled his East 69th Street studio lighting with a central cupola and canvas pulleys; unable to agree on the chapel’s lighting, Johnson departed in 1967 and was replaced by Howard Barnstone and Eugene Aubry.`
+      },
+      {
+        question: `In Rothko’s November 1958 Pratt Institute lecture, what exact proportion did he assign to “Hope” in his seven-ingredient artistic formula?`,
+        options: [
+          `50% — equal weight with preoccupation with death`,
+          `10% — just enough to make the tragic concept more endurable`,
+          `0% — he excluded hope entirely from tragic art`,
+          `25% — balanced against irony and sensuality`
+        ],
+        correct: 1,
+        explanation: `Rothko listed “Hope. 10% to make the tragic concept more endurable” as the seventh ingredient, carefully measured alongside death, sensuality, tension, irony, wit/play, and chance.`
+      }
+    ];
+
+    // Global application state (persisted via notebookAppApi)
+    let appState = {
+      selectedEra: 0,
+      selectedRecipe: 0,
+      viewerDistance: 1.5,
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      masteredCards: [],
+      quizIndex: 0,
+      quizAnswers: {}
+    };
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    // Draw procedural Rothko compositional studies onto HTML5 Canvas
+    function renderEraCanvas(eraIndex) {
+      const canvas = document.getElementById(`era-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const bg = getCssVar(`--background`);
+      const ink = getCssVar(`--on-surface`);
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      if (eraIndex === 0) {
+        // Urban figurative / Entrance to Subway schematic
+        const ground = getCssVar(`--pigment-subway-ground`);
+        const acid = getCssVar(`--pigment-subway-acid`);
+        const shadow = getCssVar(`--pigment-subway-shadow`);
+
+        ctx.fillStyle = ground;
+        ctx.fillRect(70, 20, w - 140, h - 40);
+
+        // Acidic floor & wall planes
+        ctx.fillStyle = acid;
+        ctx.globalAlpha = 0.55;
+        ctx.fillRect(95, 50, 150, 220);
+        ctx.fillRect(265, 85, 160, 185);
+
+        // Sketchy subway pillars & anonymous silhouettes
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = shadow;
+        ctx.fillRect(145, 35, 18, 255);
+        ctx.fillRect(290, 35, 18, 255);
+
+        // Anonymous elongated figures
+        ctx.globalAlpha = 0.72;
+        ctx.fillRect(195, 130, 24, 118);
+        ctx.beginPath();
+        ctx.arc(207, 114, 11, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillRect(350, 145, 22, 102);
+        ctx.beginPath();
+        ctx.arc(361, 131, 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Turnstile horizontal bar
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(95, 225);
+        ctx.lineTo(425, 225);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      } else if (eraIndex === 1) {
+        // Mythomorphic Surrealism / Slow Swirl at the Edge of the Sea
+        const sky = getCssVar(`--pigment-swirl-sky`);
+        const rose = getCssVar(`--pigment-swirl-rose`);
+        const line = getCssVar(`--pigment-swirl-line`);
+
+        // Horizontal atmospheric zones
+        ctx.fillStyle = sky;
+        ctx.fillRect(60, 25, w - 120, 155);
+        ctx.fillStyle = rose;
+        ctx.globalAlpha = 0.6;
+        ctx.fillRect(60, 175, w - 120, 140);
+
+        // Horizon rule
+        ctx.globalAlpha = 0.8;
+        ctx.strokeStyle = line;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(75, 175);
+        ctx.lineTo(w - 75, 175);
+        ctx.stroke();
+
+        // Biomorphic swirling tendrils
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(140, 260);
+        ctx.bezierCurveTo(175, 145, 220, 95, 255, 165);
+        ctx.bezierCurveTo(285, 225, 325, 105, 375, 135);
+        ctx.stroke();
+
+        // Abstracted totemic pair
+        ctx.fillStyle = line;
+        ctx.globalAlpha = 0.28;
+        ctx.beginPath();
+        ctx.ellipse(210, 150, 32, 68, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(315, 165, 26, 56, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      } else if (eraIndex === 2) {
+        // Multiforms: clustered blurred floating rectangles
+        const amber = getCssVar(`--pigment-multi-amber`);
+        const ochre = getCssVar(`--pigment-multi-ochre`);
+        const plum = getCssVar(`--pigment-multi-plum`);
+        const ground = getCssVar(`--surface-container`);
+
+        ctx.fillStyle = ground;
+        ctx.fillRect(105, 16, w - 210, h - 32);
+
+        drawSoftBlock(ctx, 135, 34, 155, 92, ochre, 0.82);
+        drawSoftBlock(ctx, 295, 38, 90, 118, plum, 0.78);
+        drawSoftBlock(ctx, 128, 138, 130, 82, amber, 0.85);
+        drawSoftBlock(ctx, 264, 162, 122, 66, ochre, 0.75);
+        drawSoftBlock(ctx, 140, 234, 240, 72, plum, 0.88);
+      } else {
+        // Classic Sectional (left) + Late Black on Gray (right)
+        const orange = getCssVar(`--pigment-classic-orange`);
+        const magenta = getCssVar(`--pigment-classic-magenta`);
+        const green = getCssVar(`--pigment-classic-green`);
+        const blk = getCssVar(`--pigment-classic-black`);
+        const gray = getCssVar(`--pigment-gray-field`);
+
+        // Left: Classic 1949-1955 vibrant sectional
+        ctx.fillStyle = orange;
+        ctx.fillRect(65, 18, 178, h - 36);
+        drawSoftBlock(ctx, 79, 34, 150, 120, magenta, 0.92);
+        drawSoftBlock(ctx, 79, 164, 150, 26, blk, 0.9);
+        drawSoftBlock(ctx, 79, 200, 150, 102, green, 0.88);
+
+        // Right: Late 1969 Black on Gray
+        ctx.fillStyle = gray;
+        ctx.fillRect(277, 18, 178, h - 36);
+        drawSoftBlock(ctx, 287, 28, 158, 162, blk, 0.94);
+        drawSoftBlock(ctx, 287, 198, 158, 110, gray, 0.7);
+      }
+    }
+
+    function drawSoftBlock(ctx, x, y, w, h, color, alpha) {
+      ctx.save();
+      ctx.fillStyle = color;
+      // Feathered layered edge simulation without shadows
+      for (let i = 4; i >= 0; i--) {
+        ctx.globalAlpha = alpha * (0.14 + (4 - i) * 0.17);
+        ctx.fillRect(x - i * 1.6, y - i * 1.6, w + i * 3.2, h + i * 3.2);
+      }
+      ctx.restore();
+    }
+
+    function selectEra(index) {
+      if (index < 0 || index >= ERAS.length) return;
+      appState.selectedEra = index;
+
+      for (let i = 0; i < ERAS.length; i++) {
+        const btn = document.getElementById(`era-btn-` + i);
+        if (btn) {
+          btn.classList.toggle(`active`, i === index);
+        }
+      }
+
+      const era = ERAS[index];
+      const kicker = document.getElementById(`era-kicker`);
+      const heading = document.getElementById(`era-heading`);
+      const summary = document.getElementById(`era-summary`);
+      const influences = document.getElementById(`era-influences`);
+      const plateTitle = document.getElementById(`era-plate-title`);
+      const plateCaption = document.getElementById(`era-plate-caption`);
+
+      if (kicker) kicker.textContent = era.kicker;
+      if (heading) heading.textContent = era.heading;
+      if (summary) summary.textContent = era.summary;
+      if (influences) influences.textContent = era.influences;
+      if (plateTitle) plateTitle.textContent = era.plateTitle;
+      if (plateCaption) plateCaption.textContent = era.plateCaption;
+
+      renderEraCanvas(index);
+      saveAppState();
+    }
+
+    function selectRecipe(index) {
+      if (index < 0 || index >= RECIPE_INGREDIENTS.length) return;
+      appState.selectedRecipe = index;
+
+      for (let i = 0; i < RECIPE_INGREDIENTS.length; i++) {
+        const btn = document.getElementById(`recipe-btn-` + i);
+        if (btn) {
+          btn.classList.toggle(`active`, i === index);
+        }
+      }
+
+      const item = RECIPE_INGREDIENTS[index];
+      const tag = document.getElementById(`recipe-tag`);
+      const title = document.getElementById(`recipe-title`);
+      const text = document.getElementById(`recipe-text`);
+
+      if (tag) tag.textContent = item.tag;
+      if (title) title.textContent = item.title;
+      if (text) text.textContent = item.text;
+
+      saveAppState();
+    }
+
+    // Dual-input slider/number sync with dedicated handlers
+    function syncDistanceFromSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      const inputEl = document.getElementById(`input-distance`);
+      if (inputEl) inputEl.value = num;
+      appState.viewerDistance = num;
+      renderDistanceCanvas(num);
+      saveAppState();
+    }
+
+    function syncDistanceFromNumber(val) {
+      let num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (num < 1.5) num = 1.5;
+      if (num > 15) num = 15;
+      const sliderEl = document.getElementById(`slider-distance`);
+      if (sliderEl) sliderEl.value = num;
+      appState.viewerDistance = num;
+      renderDistanceCanvas(num);
+      saveAppState();
+    }
+
+    function renderDistanceCanvas(distanceFeet) {
+      const canvas = document.getElementById(`distance-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const wall = getCssVar(`--surface-container`);
+      const orange = getCssVar(`--pigment-classic-orange`);
+      const maroon = getCssVar(`--pigment-seagram-maroon`);
+      const black = getCssVar(`--pigment-classic-black`);
+      const ink = getCssVar(`--on-surface`);
+
+      ctx.fillStyle = wall;
+      ctx.fillRect(0, 0, w, h);
+
+      // At 1.5 ft (18 in), canvas fills and overflows frame; at 15 ft, it shrinks into gallery wall
+      const t = (distanceFeet - 1.5) / (15 - 1.5);
+      const scale = 1.18 - t * 0.8;
+      const cw = 320 * scale;
+      const ch = 360 * scale;
+      const cx = (w - cw) / 2;
+      const cy = (h - ch) / 2;
+
+      ctx.fillStyle = orange;
+      ctx.fillRect(cx, cy, cw, ch);
+
+      const pad = 16 * scale;
+      drawSoftBlock(ctx, cx + pad, cy + pad, cw - pad * 2, ch * 0.44, maroon, 0.9);
+      drawSoftBlock(ctx, cx + pad, cy + pad + ch * 0.49, cw - pad * 2, ch * 0.41, black, 0.86);
+
+      // Wall frame outline when stepped back
+      if (t > 0.12) {
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(cx, cy, cw, ch);
+      }
+
+      const readout = document.getElementById(`distance-readout`);
+      const caption = document.getElementById(`distance-caption`);
+      const inches = Math.round(distanceFeet * 12);
+
+      if (readout && caption) {
+        if (distanceFeet <= 2.5) {
+          readout.textContent = distanceFeet.toFixed(1) + ` ft (` + inches + ` in.) · Enveloped Visual Field`;
+          caption.textContent = `At Rothko’s prescribed 18 inches, the canvas boundaries disappear beyond peripheral vision. You stand inside the color drama rather than inspecting an object.`;
+        } else if (distanceFeet <= 7.5) {
+          readout.textContent = distanceFeet.toFixed(1) + ` ft (` + inches + ` in.) · Transitional Frame`;
+          caption.textContent = `Stepping back reveals the architectural edges of the canvas on the gallery wall, shifting the experience from immersion toward observation.`;
+        } else {
+          readout.textContent = distanceFeet.toFixed(1) + ` ft (` + inches + ` in.) · Detached “Reducing Glass”`;
+          caption.textContent = `From across the room, the monumental work compresses into what Rothko warned against: an external decorative object viewed at a safe, sterile distance.`;
+        }
+      }
+    }
+
+    // Flashcards
+    function renderFlashcard() {
+      const card = FLASHCARDS[appState.flashcardIndex];
+      if (!card) return;
+
+      const counter = document.getElementById(`fc-counter`);
+      const masteredCount = document.getElementById(`fc-mastered-count`);
+      const progressFill = document.getElementById(`fc-progress-fill`);
+      const sideLabel = document.getElementById(`fc-side-label`);
+      const mainText = document.getElementById(`fc-main-text`);
+      const subText = document.getElementById(`fc-sub-text`);
+      const flipBtn = document.getElementById(`fc-flip-btn`);
+      const masterBtn = document.getElementById(`fc-master-btn`);
+
+      if (counter) counter.textContent = `Card ` + (appState.flashcardIndex + 1) + ` of ` + FLASHCARDS.length;
+      if (masteredCount) masteredCount.textContent = appState.masteredCards.length + ` / ` + FLASHCARDS.length + ` Mastered`;
+      if (progressFill) progressFill.style.width = ((appState.masteredCards.length / FLASHCARDS.length) * 100) + `%`;
+
+      if (appState.flashcardFlipped) {
+        if (sideLabel) sideLabel.textContent = `Definition & Historical Significance`;
+        if (mainText) mainText.textContent = card.term;
+        if (subText) subText.textContent = card.answer;
+        if (flipBtn) flipBtn.textContent = `Show Term Only`;
+      } else {
+        if (sideLabel) sideLabel.textContent = `Term / Concept — Click Reveal to Test Recall`;
+        if (mainText) mainText.textContent = card.term;
+        if (subText) subText.textContent = `Recall the date, artistic function, and historical context before revealing.`;
+        if (flipBtn) flipBtn.textContent = `Reveal Answer`;
+      }
+
+      const isMastered = appState.masteredCards.includes(appState.flashcardIndex);
+      if (masterBtn) {
+        masterBtn.textContent = isMastered ? `Mastered` : `Mark Mastered`;
+        masterBtn.classList.toggle(`active`, isMastered);
+      }
+    }
+
+    function flipFlashcard() {
+      appState.flashcardFlipped = !appState.flashcardFlipped;
+      renderFlashcard();
+      saveAppState();
+    }
+
+    function nextFlashcard() {
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % FLASHCARDS.length;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      saveAppState();
+    }
+
+    function prevFlashcard() {
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      saveAppState();
+    }
+
+    function toggleCardMastered() {
+      const idx = appState.flashcardIndex;
+      const pos = appState.masteredCards.indexOf(idx);
+      if (pos === -1) {
+        appState.masteredCards.push(idx);
+      } else {
+        appState.masteredCards.splice(pos, 1);
+      }
+      renderFlashcard();
+      saveAppState();
+    }
+
+    // Quiz
+    function renderQuiz() {
+      const qIdx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[qIdx];
+      if (!q) return;
+
+      const counter = document.getElementById(`quiz-counter`);
+      const scoreLabel = document.getElementById(`quiz-score-label`);
+      const progressFill = document.getElementById(`quiz-progress-fill`);
+      const questionEl = document.getElementById(`quiz-question`);
+      const optionsEl = document.getElementById(`quiz-options`);
+      const feedbackEl = document.getElementById(`quiz-feedback`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      let correctCount = 0;
+      let answeredCount = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (typeof appState.quizAnswers[i] === `number`) {
+          answeredCount++;
+          if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correct) {
+            correctCount++;
+          }
+        }
+      }
+
+      if (counter) counter.textContent = `Question ` + (qIdx + 1) + ` of ` + QUIZ_QUESTIONS.length;
+      if (scoreLabel) scoreLabel.textContent = `Score: ` + correctCount + ` / ` + QUIZ_QUESTIONS.length;
+      if (progressFill) progressFill.style.width = ((answeredCount / QUIZ_QUESTIONS.length) * 100) + `%`;
+      if (questionEl) questionEl.textContent = q.question;
+
+      const chosen = appState.quizAnswers[qIdx];
+      const hasAnswered = typeof chosen === `number`;
+
+      if (optionsEl) {
+        optionsEl.innerHTML = ``;
+        for (let i = 0; i < q.options.length; i++) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-option`;
+          btn.textContent = q.options[i];
+          btn.disabled = hasAnswered;
+
+          if (hasAnswered) {
+            if (i === q.correct) {
+              btn.classList.add(`selected-correct`);
+            } else if (i === chosen) {
+              btn.classList.add(`selected-wrong`);
+            }
+          }
+
+          btn.setAttribute(`onclick`, `selectQuizOption(` + i + `)`);
+          optionsEl.appendChild(btn);
+        }
+      }
+
+      if (feedbackEl) {
+        if (hasAnswered) {
+          const isCorrect = chosen === q.correct;
+          feedbackEl.style.display = `block`;
+          feedbackEl.className = `quiz-feedback ` + (isCorrect ? `is-correct` : `is-wrong`);
+          feedbackEl.textContent = (isCorrect ? `Correct. ` : `Not quite. `) + q.explanation;
+        } else {
+          feedbackEl.style.display = `none`;
+          feedbackEl.textContent = ``;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = qIdx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = qIdx === QUIZ_QUESTIONS.length - 1;
+        nextBtn.textContent = qIdx === QUIZ_QUESTIONS.length - 1 ? `End of Check` : `Next Question`;
+      }
+    }
+
+    function selectQuizOption(optionIndex) {
+      appState.quizAnswers[appState.quizIndex] = optionIndex;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function nextQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex++;
+        renderQuiz();
+        saveAppState();
+      }
+    }
+
+    function prevQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex--;
+        renderQuiz();
+        saveAppState();
+      }
+    }
+
+    // Inline two-step reset (no confirm())
+    function resetStudyProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Study Progress`;
+      appState.flashcardIndex = 0;
+      appState.flashcardFlipped = false;
+      appState.masteredCards = [];
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderFlashcard();
+      renderQuiz();
+      saveAppState();
+    }
+
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(`.study-section`);
+      if (!(`IntersectionObserver` in window)) return;
+
+      const observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(`reveal-pending`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach(function(sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.92) {
+          sec.classList.add(`reveal-pending`);
+          observer.observe(sec);
+        }
+      });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.selectedEra === `number`) appState.selectedEra = saved.selectedEra;
+            if (typeof saved.selectedRecipe === `number`) appState.selectedRecipe = saved.selectedRecipe;
+            if (typeof saved.viewerDistance === `number`) appState.viewerDistance = saved.viewerDistance;
+            if (typeof saved.flashcardIndex === `number`) appState.flashcardIndex = saved.flashcardIndex;
+            if (typeof saved.flashcardFlipped === `boolean`) appState.flashcardFlipped = saved.flashcardFlipped;
+            if (Array.isArray(saved.masteredCards)) appState.masteredCards = saved.masteredCards;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (err) {
+        // Proceed with defaults
+      }
+
+      selectEra(appState.selectedEra);
+      selectRecipe(appState.selectedRecipe);
+
+      const sliderEl = document.getElementById(`slider-distance`);
+      const inputEl = document.getElementById(`input-distance`);
+      if (sliderEl) sliderEl.value = appState.viewerDistance;
+      if (inputEl) inputEl.value = appState.viewerDistance;
+      renderDistanceCanvas(appState.viewerDistance);
+
+      renderFlashcard();
+      renderQuiz();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
